@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Las Voces del Río</title>
+    <style>
+        :root {
+            --bg-top: #a2d149;
+            --bg-bottom: #fbc02d;
+            --river-color: #7ee8fa;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(to bottom, var(--bg-top), var(--bg-bottom));
+            overflow-x: hidden;
+            min-height: 100vh;
+            color: #333;
+        }
+
+        /* --- Introducción Histórica --- */
+        .intro-section {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.8);
+            border: 2px solid #333;
+            border-radius: 15px;
+            line-height: 1.6;
+            text-align: justify;
+            box-shadow: 5px 5px 0px #333;
+        }
+
+        /* --- Personas (Emojis Interactivos) --- */
+        .people-container {
+            position: relative;
+            width: 100%;
+            height: auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            padding: 40px 0;
+            z-index: 20;
+        }
+
+        .person-box {
+            width: 40%;
+            margin: 10px;
+            background: white;
+            border: 2px solid #333;
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 4px 4px 0px #333;
+            transition: transform 0.2s;
+        }
+
+        .person-box summary {
+            font-size: 2.5rem; /* Emojis grandes */
+            cursor: pointer;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .person-box summary::after {
+            content: " (Haz clic para leer)";
+            font-size: 0.9rem;
+            color: #666;
+            font-family: sans-serif;
+        }
+
+        .person-info-text {
+            margin-top: 10px;
+            font-size: 1rem;
+            border-top: 1px solid #ccc;
+            padding-top: 10px;
+        }
+
+        /* --- El Río y su Contenido --- */
+        .river-container {
+            position: relative;
+            width: 100%;
+            height: 3800px; /* Aumentado para dar espacio */
+        }
+
+        .river-path-svg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .river-path {
+            fill: none;
+            stroke-width: 160;
+            stroke-linecap: round;
+            filter: blur(4px);
+            stroke: url(#riverGradient);
+        }
+
+        /* Pato en el río */
+        .duck-emoji {
+            position: absolute;
+            top: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 3rem;
+            z-index: 15;
+        }
+
+        /* Bloques de Contenido con Video */
+        .content-block {
+            position: absolute;
+            width: 320px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.4);
+            border: 2px solid #333;
+            border-radius: 8px;
+            backdrop-filter: blur(5px);
+            z-index: 5;
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* Ratio 16:9 */
+            height: 0;
+            overflow: hidden;
+            border: 2px solid #333;
+            margin-top: 10px;
+        }
+
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Títulos */
+        .header {
+            height: 180px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .title-box {
+            background-color: rgba(144, 202, 249, 0.9);
+            padding: 20px 40px;
+            border: 3px solid #333;
+            box-shadow: 8px 8px 0px #333;
+            font-size: 2.5rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            color: #fff;
+            text-shadow: 2px 2px #000;
+            text-align: center;
+        }
+
+        /* Posiciones Zigzag */
+        #b1 { top: 400px; left: 10%; }
+        #b2 { top: 900px; right: 10%; }
+        #b6 { top: 2800px; right: 10%; }
+
+        .footer-trash {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            text-align: center;
+            padding-bottom: 50px;
+        }
+
+        .trash-icons { font-size: 5rem; margin-bottom: 20px; }
+        .final-text-box {
+            display: inline-block;
+            background: #3e2723;
+            color: white;
+            padding: 20px;
+            border: 3px solid #ccc;
+            max-width: 60%;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="title-box">Las Voces del Río</div>
+    </div>
+
+    <div class="intro-section">
+        <p>Es importante resaltar que la Ciudad de México fue una ciudad lacustre. Esto significa que la ciudad tiene una forma de valle donde anteriormente había una gran cantidad de agua. Antes del asentamiento urbano, especialmente en la época prehispánica, existía una relación bastante equilibrada con el agua, ya que las personas organizaban sus actividades económicas en relación con este recurso.</p>
+        <p>Sin embargo, conforme fue creciendo la ciudad, particularmente después de la conquista y durante la colonia, el agua comenzó a ser expulsada de la ciudad. Desde ese periodo (alrededor del siglo XVI), las personas empezaron a desarrollar una relación más negativa con el agua.</p>
+        <p>Gran parte del agua que utilizamos actualmente proviene de los acuíferos, es decir, del agua subterránea que no es visible. Más del 60 % del agua que se utiliza en la Ciudad de México proviene de estas fuentes. No obstante, todavía existen algunos cuerpos de agua superficiales que cumplen funciones muy importantes.</p>
+    </div>
+
+    <div class="people-container">
+        <details class="person-box">
+            <summary>🧑‍🌾</summary>
+            <div class="person-info-text">
+                <strong>Función de aprovisionamiento:</strong> Aunque generalmente no se utilizan como agua potable directa, sí sirven para actividades agrícolas, como el riego de cultivos o para dar de beber a los animales.
+            </div>
+        </details>
+
+        <details class="person-box">
+            <summary>🌡️</summary>
+            <div class="person-info-text">
+                <strong>Regulación del clima:</strong> La presencia de agua modifica las condiciones de humedad y ayuda a mitigar efectos como el calentamiento urbano y el cambio climático.
+            </div>
+        </details>
+
+        <details class="person-box">
+            <summary>🌿</summary>
+            <div class="person-info-text">
+                <strong>Función ecológica:</strong> Permiten la existencia de cierta flora y fauna. La presencia de agua favorece determinados tipos de vegetación y especies animales.
+            </div>
+        </details>
+
+        <details class="person-box">
+            <summary>👨‍👩‍👧‍👦</summary>
+            <div class="person-info-text">
+                <strong>Función social:</strong> Históricamente, los ríos han sido espacios de convivencia y recreación. Las personas acudían a estos lugares para convivir, jugar o realizar actividades comunitarias. Cuando los ríos desaparecen, también se pierde ese tejido social.
+            </div>
+        </details>
+    </div>
+
+    <div class="river-container">
+        <div class="duck-emoji">🦆</div>
+        
+        <svg class="river-path-svg" viewBox="0 0 1000 3800" preserveAspectRatio="none">
+            <defs>
+                <linearGradient id="riverGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" style="stop-color:#7ee8fa;" />
+                    <stop offset="40%" style="stop-color:#4fc3f7;" />
+                    <stop offset="70%" style="stop-color:#795548;" />
+                    <stop offset="100%" style="stop-color:#5d4037;" />
+                </linearGradient>
+            </defs>
+            <path class="river-path" d="M 500,0 C 500,200 800,400 800,600 C 800,800 200,1000 200,1200 C 200,1400 800,1600 800,1800 C 800,2000 200,2200 200,2400 C 200,2600 500,2800 500,3000 L 500,3800" />
+        </svg>
+
+        <div class="content-block" id="b1">
+            <strong>Video: El inicio del cauce</strong>
+            <div class="video-wrapper">
+                <iframe src="https://youtu.be/q0S2IAG4VHE?si=7Pa15DkFQMoas_x2" frameborder="0" allowfullscreen></iframe>
+            </div>
+        </div>
+
+        <div class="content-block" id="b2">
+            <strong>Video: La transformación del río</strong>
+            <div class="video-wrapper">
+                <iframe src="https://youtu.be/LULIG0ztoaI?si=V_SGAKiExzLnOgvW" frameborder="0" allowfullscreen></iframe>
+            </div>
+        </div>
+
+        <div class="footer-trash">
+            <div class="trash-icons">🧴 👞 🧪 🗑️</div>
+            <div class="final-text-box">
+                <h3>CONCLUSIÓN</h3>
+                <p>El cauce termina, pero las voces siguen pidiendo recuperar la salud del río.</p>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
